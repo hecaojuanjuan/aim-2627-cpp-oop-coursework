@@ -1,6 +1,6 @@
 # AIM 2627 C++ OOP Coursework 02
 
-仓库拣货机器人任务分配系统。全部任务规格见 [Problem.pdf](Problem.pdf)，本 README 只负责本地启动。
+仓库拣货机器人任务分配系统。完整任务规格见 [Problem.pdf](Problem.pdf)。
 
 ```bash
 cmake -S . -B build
@@ -21,7 +21,8 @@ ROS 2 部分在 `ros2_ws/` 中独立构建，复用 `include/` 和 `src/` 的核
 
 ## 文档交付
 
-在 `docs/README.md` 和 `docs/DESIGN.md` 中完成 Q5。初始文件只是提示骨架，正式要求以题面为准。
+- [构建、运行与验收](docs/README.md)
+- [核心设计与调试记录](docs/DESIGN.md)
 
 ## Agent 会话归档
 
@@ -46,6 +47,10 @@ git rev-parse HEAD
 git show --stat HEAD -- .agent-sessions/
 ```
 
-## AI 使用与开发过程（你来写）
+## AI 使用与开发过程
 
-声明是否使用 AI；如使用，说明工具、帮助范围、哪些建议未采用、如何验证结果，并说明 `.agent-sessions/bundles/` 中的归档位置。未使用则明确声明并提供可核对的开发记录；记录不完整时如实说明原因。
+本次使用 OpenAI Codex 阅读规格、实现调度核心、修复旧控制器、编写文档和运行验证。按课程的修改范围沿用模板提供的 ROS 2 接入层和 CI 脚本。修正 ROS 数量解析和摘要目标名需要改动模板文件，这两项改动未纳入提交。补充边界用例通过仓库外的临时驱动运行。
+
+在干净的本地构建目录执行了 `tools/check.sh`、公开测试、演示程序和结构检查。调试程序在模板版本复现 `S1 no -1 yes 0`，修复后实际输出为 `S1 no 5 yes 0`。补充测试覆盖库存不足、库存恰好耗尽、跳过忙碌站点、非法数量、库存策略平局和完成订单不匹配。在 Ubuntu 24.04 与 ROS 2 Jazzy 上核对了终端和话题的六条输出，以及两个节点自动退出。
+
+本次归档位于 `.agent-sessions/bundles/`。Codex 会话从临时工作区开始，因此用 Agent Session Commit v0.1.5 的 Custom 来源归档了本次作业的可见对话摘录和验证记录。归档是经过筛选的会话导出，覆盖作业请求、开发步骤和测试结果。
